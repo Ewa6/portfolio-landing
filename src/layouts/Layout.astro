@@ -9,13 +9,22 @@ interface Props {
   description?: string;
   /** Dark mode only (brand: dark first). Blog articles follow the visitor's setting. */
   forceDark?: boolean;
+  /** Social preview image (Open Graph, Twitter card): a path in public/, 1200 × 630 px. */
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
   title = "Ewa Jabłońska | Technical writing portfolio",
   description = "Technical writer who connects technology, product, and users. Documentation for people and AI, a product case study, and an API documentation sample.",
   forceDark = false,
+  // New file name for each new image: LinkedIn caches the preview by image URL.
+  image = "/og-image-2026-11.png",
+  imageAlt = "Ewa Jabłońska, technical writing portfolio. A Venn diagram with three areas: Technology, Product, and Users. Writer + AI is in the centre.",
 } = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -121,6 +130,22 @@ const {
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <!-- Social preview (LinkedIn, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ewa Jabłońska" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <!-- Inter is served from this site: no request to Google Fonts before consent. -->
     <link
       rel="preload"
